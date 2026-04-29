@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --deepblue: #07102a;
+  --neon: #48e5ff;
+}
+
+html,body,#__next{height:100%;}
+body{
+  background: linear-gradient(180deg, #041028 0%, #07102a 100%);
+  -webkit-font-smoothing:antialiased;
+}
+
+.text-neon{color:var(--neon)}
+
+/* subtle glow on hover */
+.hover\:glow:hover{ box-shadow: 0 8px 40px rgba(72,229,255,0.12), 0 0 16px rgba(72,229,255,0.06); transform: translateY(-2px);} 
+
+/* smooth scroll behavior */
+html{scroll-behavior:smooth}
+
+/* progress bar track */
+.progress-track{background:#021428;height:8px;border-radius:999px;position:relative}
+.progress-fill{background:linear-gradient(90deg,var(--neon),#7ef0ff);height:8px;border-radius:999px}
+
+/* Neon glow animation */
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 0px rgba(72,229,255,0.00); transform: translateY(0); }
+  50% { box-shadow: 0 0 28px rgba(72,229,255,0.14); transform: translateY(-2px); }
+  100% { box-shadow: 0 0 0px rgba(72,229,255,0.00); transform: translateY(0); }
+}
+
+/* Reveal on scroll */
+
+.reveal{opacity:0; transform:translateY(18px) scale(0.994); transition:opacity .72s cubic-bezier(.2,.9,.2,1), transform .72s cubic-bezier(.2,.9,.2,1)}
+.reveal.show{opacity:1; transform:translateY(0) scale(1)}
+
+/* small neon accent for revealed cards */
+.reveal .card-accent{will-change:transform,box-shadow}
+.reveal.show .card-accent{animation:neonPulse 3.2s ease-in-out infinite}
+
+/* sticky nav when scrolled */
+.nav-scrolled{backdrop-filter: blur(6px); background: linear-gradient(180deg, rgba(7,16,42,0.65), rgba(7,16,42,0.35)); box-shadow: 0 4px 30px rgba(2,20,40,0.6)}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce){
+  .reveal{transition: none !important; opacity: 1 !important; transform: none !important}
+  .reveal .card-accent{animation: none !important}
+  * { scroll-behavior: auto !important }
+}
+
